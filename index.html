@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zarnish Boutique — Stitching & Designer Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #5B1A3A;
+      --plum-dark: #421129;
+      --plum-soft: #F3E6EC;
+      --gold: #B8893B;
+      --gold-soft: #F7EFE0;
+      --cream: #FAF3EE;
+      --card: #FFFFFF;
+      --text: #2A1620;
+      --muted: #76606B;
+      --border: #EADCD3;
+      --success: #1E7A4C;
+      --success-bg: #E7F5EE;
+      --warn: #B25E09;
+      --warn-bg: #FDF1E2;
+      --danger: #B3263C;
+      --danger-bg: #FCE9EC;
+      --shadow: 0 4px 16px rgba(91, 26, 58, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: #EFE4DC; color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px; line-height: 1.45;
+    }
+    .app-shell {
+      max-width: 480px; min-height: 100dvh; margin: 0 auto; background: var(--cream);
+      display: flex; flex-direction: column; box-shadow: 0 0 36px rgba(42, 22, 32, 0.14);
+    }
+    .demo-banner {
+      background: var(--gold-soft); border-bottom: 1px solid #E3CBA0; color: #5C3D0C;
+      padding: 8px 14px; font-size: 0.76rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .demo-pill {
+      background: var(--gold); color: #fff; font-size: 0.66rem; font-weight: 800;
+      letter-spacing: 0.7px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .app-header {
+      background: linear-gradient(135deg, var(--plum) 0%, var(--plum-dark) 100%);
+      color: #FFF9F5; padding: 15px 18px 17px; border-bottom: 3px solid var(--gold);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700;
+      margin: 0; letter-spacing: 0.3px; color: #fff;
+    }
+    .brand-tagline {
+      margin: 2px 0 0; font-size: 0.78rem; letter-spacing: 1.1px;
+      text-transform: uppercase; color: #EAD2A2; font-weight: 600;
+    }
+    .header-action {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(234,210,162,0.45);
+      color: #FFF9F5; border-radius: 12px; padding: 8px 12px; font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; min-height: 40px;
+    }
+    .main-content { flex: 1; padding: 16px 14px 16px; }
+    .credit-footer {
+      text-align: center; padding: 14px 14px 92px; font-size: 0.78rem;
+      color: var(--muted); border-top: 1px dashed var(--border); margin: 8px 14px 0;
+    }
+    .credit-footer strong { color: var(--plum); font-weight: 700; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
+    .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--plum); margin: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 14px; box-shadow: var(--shadow); cursor: pointer;
+    }
+    .stat-card.wide {
+      grid-column: span 2; background: linear-gradient(135deg, #FFFDF9 0%, var(--gold-soft) 100%);
+      border-color: #E3CBA0; display: flex; align-items: center; justify-content: space-between;
+    }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--plum); line-height: 1.15; }
+    .stat-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .stat-badge { background: var(--plum); color: #fff; font-size: 0.74rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .card-title { font-size: 1.02rem; font-weight: 700; margin: 0; }
+    .card-subtitle { font-size: 0.83rem; color: var(--muted); margin: 2px 0 0; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; white-space: nowrap; }
+    .badge-plum { background: var(--plum-soft); color: var(--plum); }
+    .badge-gold { background: var(--gold-soft); color: #8A611C; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px;
+      padding: 9px 15px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 40px;
+    }
+    .chip.active { background: var(--plum); border-color: var(--plum); color: #fff; }
+    .search-box {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 0.94rem; color: var(--text); margin-bottom: 12px; outline: none;
+    }
+    .search-box:focus { border-color: var(--plum); }
+    .stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 10px 0 12px; }
+    .step-btn {
+      border: 1px solid var(--border); background: #FAF6F3; color: var(--muted); border-radius: 10px;
+      padding: 8px 2px; font-size: 0.68rem; font-weight: 700; cursor: pointer; min-height: 38px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-btn.done { background: var(--plum-soft); border-color: #D7B4C4; color: var(--plum); }
+    .step-btn.current { background: var(--plum); border-color: var(--plum); color: #fff; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: #FBF7F4;
+      border-radius: 12px; padding: 10px; margin-bottom: 10px; font-size: 0.83rem;
+    }
+    .meta-item strong { display: block; font-size: 0.71rem; color: var(--muted); text-transform: uppercase; }
+    .money-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; border-radius: 12px; background: var(--gold-soft);
+      border: 1px solid #E9D3AA; margin-bottom: 10px; font-size: 0.85rem;
+    }
+    .balance-amt { font-weight: 800; color: var(--plum); font-size: 0.95rem; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 14px; min-height: 44px; font-size: 0.87rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; text-decoration: none; flex: 1;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--plum); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-soft { background: var(--plum-soft); color: var(--plum); }
+    .btn-outline { background: #fff; color: var(--plum); border: 1.5px solid var(--border); }
+    .btn-whatsapp { background: #1F8A4C; color: #fff; }
+    .btn-sm { min-height: 40px; padding: 8px 12px; font-size: 0.82rem; flex: 0 0 auto; }
+    .measure-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 12px; }
+    .measure-pill { background: #FBF7F4; border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; text-align: center; }
+    .measure-pill span { display: block; font-size: 0.65rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .measure-pill strong { font-size: 0.85rem; color: var(--plum); }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+      background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 30;
+      box-shadow: 0 -4px 20px rgba(42, 22, 32, 0.08);
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); padding: 6px 4px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; min-height: 52px;
+    }
+    .nav-btn svg { width: 22px; height: 22px; stroke-width: 2; }
+    .nav-btn.active { color: var(--plum); background: var(--plum-soft); }
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(34, 12, 24, 0.55); z-index: 50;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 480px; max-height: 90dvh; background: #fff; border-radius: 22px 22px 0 0;
+      padding: 10px 16px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto;
+    }
+    .sheet-handle { width: 44px; height: 5px; background: #DCCBC0; border-radius: 999px; margin: 2px auto 12px; }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .sheet-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; color: var(--plum); margin: 0; }
+    .close-btn { border: none; background: var(--cream); color: var(--plum); width: 38px; height: 38px; border-radius: 999px; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+    .form-group { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-family: inherit; font-size: 0.94rem; color: var(--text); background: #FFFDFB; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--plum); }
+    textarea { min-height: 68px; resize: vertical; }
+    .empty-state { text-align: center; padding: 28px 18px; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+    .reset-wrap { text-align: center; margin-top: 18px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .link-danger { background: none; border: none; color: var(--danger); font-weight: 700; font-size: 0.86rem; text-decoration: underline; cursor: pointer; min-height: 44px; }
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: var(--plum-dark);
+      color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; z-index: 60; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="demo-banner">
+      <span class="demo-pill">Demo Mode</span>
+      <span>Interactive Portfolio Preview — Try adding orders, customers &amp; sales!</span>
+    </div>
+
+    <header class="app-header">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Zarnish Boutique</h1>
+          <p class="brand-tagline">Stitching &amp; Designer Wear</p>
+        </div>
+        <button class="header-action" id="quickAddBtn" type="button">+ New Order</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent"></main>
+
+    <footer class="credit-footer">
+      Designed by <strong>Style Evolution</strong> &bull; Custom Boutique Web App
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="orders" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        <span>Orders</span>
+      </button>
+      <button class="nav-btn" data-tab="customers" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Customers</span>
+      </button>
+      <button class="nav-btn" data-tab="stock" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+        <span>Stock</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">Form</h2>
+        <button class="close-btn" id="closeSheetBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const KEY = 'zarnish_boutique_v1';
+      const STEPS = ['Received', 'Cutting', 'Stitching', 'Ready', 'Delivered'];
+      const state = { tab: 'home', orderFilter: 'Active', orderSearch: '', customerSearch: '', stockSearch: '', data: null };
+
+      function dateStr(offset = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function demoData() {
+        const today = dateStr(0);
+        return {
+          customers: [
+            { id: 'c1', name: 'Ayesha Kamran', whatsapp: '03001234567', measurements: { chest: '38', waist: '32', hip: '41', shirtLength: '40', sleeve: '21.5', shoulder: '14.5', shalwarLength: '38' } },
+            { id: 'c2', name: 'Hina Tariq Malik', whatsapp: '03214567890', measurements: { chest: '36', waist: '30', hip: '39', shirtLength: '38', sleeve: '21', shoulder: '14', shalwarLength: '37' } },
+            { id: 'c3', name: 'Sanaullah Begum', whatsapp: '03339876543', measurements: { chest: '42', waist: '37', hip: '45', shirtLength: '42', sleeve: '22', shoulder: '15.5', shalwarLength: '39' } },
+            { id: 'c4', name: 'Maham Fawad', whatsapp: '03457654321', measurements: { chest: '34', waist: '28', hip: '37', shirtLength: '37', sleeve: '20.5', shoulder: '13.5', shalwarLength: '36.5' } },
+            { id: 'c5', name: 'Zoya Jehangir', whatsapp: '03018899776', measurements: { chest: '40', waist: '34', hip: '43', shirtLength: '41', sleeve: '22', shoulder: '15', shalwarLength: '38.5' } },
+            { id: 'c6', name: 'Nadia Salman', whatsapp: '03125544332', measurements: { chest: '37', waist: '31', hip: '40', shirtLength: '39', sleeve: '21', shoulder: '14.5', shalwarLength: '38' } }
+          ],
+          orders: [
+            { id: 'o1', orderNo: 'ZB-101', customerId: 'c1', dressType: 'Formal Chiffon Peshwas', pieces: 3, totalPrice: 12500, paidAmount: 6000, deliveryDate: dateStr(1), fabricDetails: 'Plum crinkle chiffon with gotta & tissue finishing', tailorName: 'Master Rashid', status: 'Ready', createdAt: dateStr(-5) },
+            { id: 'o2', orderNo: 'ZB-102', customerId: 'c2', dressType: 'Embroidered Lawn 3-Piece', pieces: 3, totalPrice: 4500, paidAmount: 2000, deliveryDate: dateStr(2), fabricDetails: 'Mint green lawn, organza lace on sleeves', tailorName: 'Ustad Akram', status: 'Stitching', createdAt: dateStr(-2) },
+            { id: 'o3', orderNo: 'ZB-103', customerId: 'c3', dressType: 'Silk A-Line Shirt & Culottes', pieces: 2, totalPrice: 6200, paidAmount: 3000, deliveryDate: dateStr(0), fabricDetails: 'Raw silk champagne gold, pearl buttons', tailorName: 'Master Rashid', status: 'Ready', createdAt: dateStr(-4) },
+            { id: 'o4', orderNo: 'ZB-104', customerId: 'c4', dressType: 'Bridal Mehndi Gharara', pieces: 3, totalPrice: 18500, paidAmount: 10000, deliveryDate: dateStr(5), fabricDetails: 'Mustard & magenta jamawar with kiran lace', tailorName: 'Ustad Iqbal', status: 'Cutting', createdAt: today },
+            { id: 'o5', orderNo: 'ZB-105', customerId: 'c5', dressType: 'Cotton Chikankari Kurta', pieces: 2, totalPrice: 3800, paidAmount: 1500, deliveryDate: dateStr(3), fabricDetails: 'Ivory chikankari with pintucks & trouser', tailorName: 'Ustad Akram', status: 'Received', createdAt: today },
+            { id: 'o6', orderNo: 'ZB-106', customerId: 'c6', dressType: 'Organza Festive Suit', pieces: 3, totalPrice: 8500, paidAmount: 8500, deliveryDate: dateStr(-1), fabricDetails: 'Rosewood organza with jamawar inner', tailorName: 'Master Rashid', status: 'Delivered', createdAt: dateStr(-8) }
+          ],
+          stock: [
+            { id: 's1', name: 'Shamoz Silk (Plum) - Per Suit', category: 'Fabric', price: 4200, qty: 8, unit: 'suits' },
+            { id: 's2', name: 'Ready-Made Chikankari Kurti (M)', category: 'Ready-Made', price: 5400, qty: 2, unit: 'pcs' },
+            { id: 's3', name: 'Pure Crinkle Chiffon (Ivory)', category: 'Fabric', price: 3600, qty: 11, unit: 'suits' },
+            { id: 's4', name: 'Pret Embroidered 3-Piece (L)', category: 'Ready-Made', price: 9800, qty: 1, unit: 'pcs' },
+            { id: 's5', name: 'Banarsi Organza Dupatta', category: 'Ready-Made', price: 3200, qty: 5, unit: 'pcs' },
+            { id: 's6', name: 'Swiss Lawn Printed 3-Piece', category: 'Fabric', price: 4600, qty: 3, unit: 'suits' }
+          ],
+          payments: [
+            { id: 'p1', date: today, amount: 10000, label: 'Advance: ZB-104' },
+            { id: 'p2', date: today, amount: 1500, label: 'Advance: ZB-105' }
+          ]
+        };
+      }
+
+      function save(d = state.data) {
+        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.customers && p.orders && p.stock) { p.payments = p.payments || []; return p; }
+          }
+        } catch (e) {}
+        const d = demoData();
+        save(d);
+        return d;
+      }
+
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      const rs = n => 'Rs ' + Math.round(Number(n) || 0).toLocaleString('en-PK');
+      const daysUntil = d => Math.round((new Date(d + 'T00:00:00') - new Date(dateStr(0) + 'T00:00:00')) / 86400000);
+      const dueText = d => { const x = daysUntil(d); return x < 0 ? `Overdue ${Math.abs(x)}d (${d})` : x === 0 ? `Today (${d})` : x === 1 ? `Tomorrow (${d})` : `In ${x}d (${d})`; };
+      const getCust = id => state.data.customers.find(c => c.id === id) || { name: 'Walk-in Customer', whatsapp: '', measurements: {} };
+
+      function waNum(num) {
+        let d = String(num || '').replace(/\D/g, '');
+        if (d.startsWith('00')) d = d.slice(2);
+        if (d.startsWith('0')) d = '92' + d.slice(1);
+        else if (d.length === 10 && d.startsWith('3')) d = '92' + d;
+        return d;
+      }
+
+      function waUrl(o) {
+        const c = getCust(o.customerId), phone = waNum(c.whatsapp);
+        const bal = Math.max(0, o.totalPrice - o.paidAmount);
+        const msg = o.status === 'Ready'
+          ? `Assalam-o-Alaikum ${c.name}!\nYour dress (${o.dressType} - ${o.orderNo}) from *Zarnish Boutique* is *READY* for pickup!\n\nTotal: ${rs(o.totalPrice)}\nPaid: ${rs(o.paidAmount)}\n*Balance Due: ${rs(bal)}*\n\nJazakAllah!`
+          : `Assalam-o-Alaikum ${c.name}!\nOrder confirmed at *Zarnish Boutique*.\nOrder #: ${o.orderNo}\nDress: ${o.dressType} (${o.pieces} pc)\nStatus: ${o.status}\nDelivery: ${o.deliveryDate}\nTotal: ${rs(o.totalPrice)} | Advance: ${rs(o.paidAmount)} | Balance: ${rs(bal)}`;
+        return (phone ? `https://wa.me/${phone}` : 'https://wa.me/') + `?text=${encodeURIComponent(msg)}`;
+      }
+
+      function toast(txt) {
+        const el = document.getElementById('toast');
+        el.textContent = txt; el.classList.add('show');
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      const backdrop = document.getElementById('sheetBackdrop');
+      function openSheet(title, html) {
+        document.getElementById('sheetTitle').textContent = title;
+        document.getElementById('sheetBody').innerHTML = html;
+        backdrop.classList.add('open');
+      }
+      function closeSheet() { backdrop.classList.remove('open'); document.getElementById('sheetBody').innerHTML = ''; }
+      document.getElementById('closeSheetBtn').onclick = closeSheet;
+      backdrop.onclick = e => { if (e.target === backdrop) closeSheet(); };
+
+      function render() {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+        const qb = document.getElementById('quickAddBtn');
+        if (state.tab === 'customers') { qb.textContent = '+ Customer'; qb.onclick = () => customerSheet(); }
+        else if (state.tab === 'stock') { qb.textContent = '+ Add Stock'; qb.onclick = () => stockSheet(); }
+        else { qb.textContent = '+ New Order'; qb.onclick = () => orderSheet(); }
+
+        const main = document.getElementById('mainContent');
+        if (state.tab === 'home') main.innerHTML = viewHome();
+        else if (state.tab === 'orders') main.innerHTML = viewOrders();
+        else if (state.tab === 'customers') main.innerHTML = viewCustomers();
+        else main.innerHTML = viewStock();
+      }
+
+      function viewHome() {
+        const orders = state.data.orders, today = dateStr(0);
+        const inHand = orders.filter(o => o.status !== 'Delivered');
+        const ready = orders.filter(o => o.status === 'Ready');
+        const dueSoon = inHand.filter(o => daysUntil(o.deliveryDate) <= 3);
+        const pending = orders.reduce((s, o) => s + Math.max(0, o.totalPrice - o.paidAmount), 0);
+        const income = state.data.payments.filter(p => p.date === today).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const list = inHand.slice().sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate)).slice(0, 5);
+
+        return `
+          <div class="section-head"><h2 class="section-title">Boutique Overview</h2><span class="badge badge-gold">${today}</span></div>
+          <div class="stats-grid">
+            <div class="stat-card wide" data-nav="orders" data-filter="Active">
+              <div><div class="stat-label">Today's Income</div><div class="stat-value">${rs(income)}</div><div class="stat-sub">Advances, payments &amp; stock sales</div></div>
+              <span class="stat-badge">Cash In</span>
+            </div>
+            <div class="stat-card" data-nav="orders" data-filter="Active"><div class="stat-label">Orders in Hand</div><div class="stat-value">${inHand.length}</div><div class="stat-sub">Active queue</div></div>
+            <div class="stat-card" data-nav="orders" data-filter="Ready"><div class="stat-label">Ready for Pickup</div><div class="stat-value">${ready.length}</div><div class="stat-sub">Ready to deliver</div></div>
+            <div class="stat-card" data-nav="orders" data-filter="Active"><div class="stat-label">Due Within 3 Days</div><div class="stat-value">${dueSoon.length}</div><div class="stat-sub">Priority orders</div></div>
+            <div class="stat-card" data-nav="orders" data-filter="All"><div class="stat-label">Pending Balance</div><div class="stat-value" style="font-size:1.15rem;">${rs(pending)}</div><div class="stat-sub">Receivable</div></div>
+          </div>
+          <div class="section-head"><h2 class="section-title">Deliver Soon</h2><button class="btn btn-soft btn-sm" type="button" data-nav="orders" data-filter="Active">View All</button></div>
+          ${list.length ? list.map(o => {
+            const c = getCust(o.customerId), bal = Math.max(0, o.totalPrice - o.paidAmount), d = daysUntil(o.deliveryDate);
+            return `<div class="card">
+              <div class="card-top">
+                <div><h3 class="card-title">${esc(c.name)} (${esc(o.orderNo)})</h3><p class="card-subtitle">${esc(o.dressType)} &bull; ${esc(o.tailorName || 'Unassigned')}</p></div>
+                <span class="badge ${o.status === 'Ready' ? 'badge-success' : 'badge-plum'}">${esc(o.status)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="badge ${d < 0 ? 'badge-danger' : d <= 3 ? 'badge-warn' : 'badge-plum'}">${dueText(o.deliveryDate)}</span>
+                <strong style="color:var(--plum);font-size:0.86rem;">Bal: ${rs(bal)}</strong>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-whatsapp btn-sm" style="flex:1;" href="${waUrl(o)}" target="_blank" rel="noopener">${o.status === 'Ready' ? 'WhatsApp Ready' : 'WhatsApp'}</a>
+                ${bal > 0 ? `<button class="btn btn-outline btn-sm" style="flex:1;" type="button" data-action="pay" data-id="${o.id}">+ Payment</button>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div class="empty-state">No active orders. Tap + New Order to start!</div>`}
+        `;
+      }
+
+      function viewOrders() {
+        const q = state.orderSearch.trim().toLowerCase();
+        const list = state.data.orders.filter(o => {
+          if (state.orderFilter === 'Active' && o.status === 'Delivered') return false;
+          if (state.orderFilter === 'Ready' && o.status !== 'Ready') return false;
+          if (state.orderFilter === 'Delivered' && o.status !== 'Delivered') return false;
+          if (!q) return true;
+          const c = getCust(o.customerId);
+          return o.orderNo.toLowerCase().includes(q) || o.dressType.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || (o.tailorName || '').toLowerCase().includes(q);
+        }).sort((a, b) => a.deliveryDate.localeCompare(b.deliveryDate));
+
+        return `
+          <div class="section-head"><h2 class="section-title">Stitching Orders</h2><button class="btn btn-primary btn-sm" type="button" data-action="new-order">+ New Order</button></div>
+          <input class="search-box" id="orderSearchInput" type="search" placeholder="Search customer, order #, dress or tailor..." value="${esc(state.orderSearch)}" />
+          <div class="filter-row">
+            ${['Active', 'Ready', 'Delivered', 'All'].map(f => `<button class="chip ${state.orderFilter === f ? 'active' : ''}" type="button" data-order-filter="${f}">${f}</button>`).join('')}
+          </div>
+          ${list.length ? list.map(o => {
+            const c = getCust(o.customerId), bal = Math.max(0, o.totalPrice - o.paidAmount), idx = STEPS.indexOf(o.status);
+            return `<div class="card">
+              <div class="card-top">
+                <div><h3 class="card-title">${esc(o.dressType)}</h3><p class="card-subtitle">${esc(c.name)} &bull; <strong>${esc(o.orderNo)}</strong> &bull; ${o.pieces} pc</p></div>
+                <span class="badge ${o.status === 'Ready' ? 'badge-success' : o.status === 'Delivered' ? 'badge-gold' : 'badge-plum'}">${esc(o.status)}</span>
+              </div>
+              <div class="stepper">${STEPS.map((s, i) => `<button type="button" class="step-btn ${i === idx ? 'current' : i < idx ? 'done' : ''}" data-action="set-status" data-id="${o.id}" data-status="${s}">${s}</button>`).join('')}</div>
+              <div class="meta-grid">
+                <div class="meta-item"><strong>Delivery</strong><span>${esc(dueText(o.deliveryDate))}</span></div>
+                <div class="meta-item"><strong>Tailor</strong><span>${esc(o.tailorName || 'Unassigned')}</span></div>
+                <div class="meta-item" style="grid-column:span 2;"><strong>Fabric &amp; Notes</strong><span>${esc(o.fabricDetails || '—')}</span></div>
+              </div>
+              <div class="money-bar">
+                <div><strong>${rs(o.totalPrice)}</strong> <span style="color:var(--muted);margin-left:6px;">Paid: ${rs(o.paidAmount)}</span></div>
+                <span class="balance-amt">${bal > 0 ? 'Bal: ' + rs(bal) : 'Paid Full'}</span>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn-whatsapp" href="${waUrl(o)}" target="_blank" rel="noopener">${o.status === 'Ready' ? 'WhatsApp: Dress Ready' : 'WhatsApp Confirm'}</a>
+                ${bal > 0 ? `<button class="btn btn-gold" type="button" data-action="pay" data-id="${o.id}">+ Payment</button>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div class="empty-state">No orders found in ${esc(state.orderFilter)}.</div>`}
+        `;
+      }
+
+      function viewCustomers() {
+        const q = state.customerSearch.trim().toLowerCase();
+        const list = state.data.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.whatsapp || '').includes(q));
+        return `
+          <div class="section-head"><h2 class="section-title">Customers (${state.data.customers.length})</h2><button class="btn btn-primary btn-sm" type="button" data-action="new-customer">+ Add Customer</button></div>
+          <input class="search-box" id="customerSearchInput" type="search" placeholder="Search name or WhatsApp..." value="${esc(state.customerSearch)}" />
+          ${list.length ? list.map(c => {
+            const m = c.measurements || {}, phone = waNum(c.whatsapp);
+            return `<div class="card">
+              <div class="card-top">
+                <div><h3 class="card-title">${esc(c.name)}</h3><p class="card-subtitle">WhatsApp: ${esc(c.whatsapp || 'N/A')}</p></div>
+                <button class="btn btn-soft btn-sm" type="button" data-action="edit-customer" data-id="${c.id}">Edit</button>
+              </div>
+              <div class="measure-grid">
+                <div class="measure-pill"><span>Chest</span><strong>${esc(m.chest || '—')}"</strong></div>
+                <div class="measure-pill"><span>Waist</span><strong>${esc(m.waist || '—')}"</strong></div>
+                <div class="measure-pill"><span>Hip</span><strong>${esc(m.hip || '—')}"</strong></div>
+                <div class="measure-pill"><span>Shirt L</span><strong>${esc(m.shirtLength || '—')}"</strong></div>
+                <div class="measure-pill"><span>Sleeve</span><strong>${esc(m.sleeve || '—')}"</strong></div>
+                <div class="measure-pill"><span>Shoulder</span><strong>${esc(m.shoulder || '—')}"</strong></div>
+                <div class="measure-pill"><span>Shalwar</span><strong>${esc(m.shalwarLength || '—')}"</strong></div>
+                <div class="measure-pill" style="background:var(--gold-soft);"><span>Orders</span><strong>${state.data.orders.filter(o => o.customerId === c.id).length}</strong></div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" data-action="order-for-customer" data-id="${c.id}">+ New Order</button>
+                ${phone ? `<a class="btn btn-whatsapp" href="https://wa.me/${phone}" target="_blank" rel="noopener">Message</a>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div class="empty-state">No customers match your search.</div>`}
+        `;
+      }
+
+      function viewStock() {
+        const q = state.stockSearch.trim().toLowerCase();
+        const list = state.data.stock.filter(s => !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+        return `
+          <div class="section-head"><h2 class="section-title">Fabric &amp; Ready Stock</h2><button class="btn btn-primary btn-sm" type="button" data-action="new-stock">+ Add Stock</button></div>
+          <input class="search-box" id="stockSearchInput" type="search" placeholder="Search fabric or ready-made item..." value="${esc(state.stockSearch)}" />
+          ${list.length ? list.map(s => {
+            const qn = Number(s.qty) || 0;
+            const badge = qn === 0 ? `<span class="badge badge-danger">Out of Stock</span>` : qn <= 3 ? `<span class="badge badge-warn">Low Stock (${qn})</span>` : `<span class="badge badge-success">${qn} ${esc(s.unit || 'pcs')} left</span>`;
+            return `<div class="card">
+              <div class="card-top">
+                <div><h3 class="card-title">${esc(s.name)}</h3><p class="card-subtitle"><span class="badge ${s.category === 'Ready-Made' ? 'badge-plum' : 'badge-gold'}" style="margin-right:6px;">${esc(s.category)}</span><strong>${rs(s.price)}</strong></p></div>
+                ${badge}
+              </div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn btn-gold" type="button" data-action="sell-one" data-id="${s.id}" ${qn <= 0 ? 'disabled' : ''}>Sell 1 (${rs(s.price)})</button>
+                <button class="btn btn-outline btn-sm" type="button" data-action="restock-one" data-id="${s.id}">+1 Qty</button>
+              </div>
+            </div>`;
+          }).join('') : `<div class="empty-state">No stock items found.</div>`}
+          <div class="reset-wrap"><button class="link-danger" type="button" data-action="reset-demo">Reset demo data</button></div>
+        `;
+      }
+
+      function orderSheet(custId = '') {
+        if (!state.data.customers.length) { toast('Add a customer first'); return customerSheet(); }
+        openSheet('New Stitching Order', `
+          <form id="orderForm">
+            <div class="form-group"><label>Customer</label><select id="oCust">${state.data.customers.map(c => `<option value="${c.id}" ${c.id === custId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+            <div class="form-group"><label>Dress Type</label><input id="oDress" required placeholder="e.g. Formal Lawn 3-Piece" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Pieces</label><input id="oPcs" type="number" min="1" value="3" required /></div>
+              <div class="form-group"><label>Delivery Date</label><input id="oDel" type="date" value="${dateStr(4)}" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Total Price (Rs)</label><input id="oTot" type="number" min="0" step="50" required placeholder="4500" /></div>
+              <div class="form-group"><label>Advance (Rs)</label><input id="oAdv" type="number" min="0" step="50" value="0" required /></div>
+            </div>
+            <div class="form-group"><label>Tailor Name</label><input id="oTailor" placeholder="e.g. Master Rashid" /></div>
+            <div class="form-group"><label>Fabric &amp; Notes</label><textarea id="oFab" placeholder="Lace, piping, design details..."></textarea></div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">Save Order</button>
+          </form>
+        `);
+        document.getElementById('orderForm').onsubmit = e => {
+          e.preventDefault();
+          const tot = Math.max(0, Number(document.getElementById('oTot').value) || 0);
+          const adv = Math.min(tot, Math.max(0, Number(document.getElementById('oAdv').value) || 0));
+          const no = 'ZB-' + (101 + state.data.orders.length);
+          state.data.orders.unshift({
+            id: 'o_' + Date.now(), orderNo: no, customerId: document.getElementById('oCust').value,
+            dressType: document.getElementById('oDress').value.trim(), pieces: Math.max(1, Number(document.getElementById('oPcs').value) || 1),
+            totalPrice: tot, paidAmount: adv, deliveryDate: document.getElementById('oDel').value,
+            fabricDetails: document.getElementById('oFab').value.trim(), tailorName: document.getElementById('oTailor').value.trim(),
+            status: 'Received', createdAt: dateStr(0)
+          });
+          if (adv > 0) state.data.payments.push({ id: 'p_' + Date.now(), date: dateStr(0), amount: adv, label: 'Advance: ' + no });
+          save(); closeSheet(); state.tab = 'orders'; state.orderFilter = 'Active'; render(); toast('Order ' + no + ' saved');
+        };
+      }
+
+      function paySheet(id) {
+        const o = state.data.orders.find(x => x.id === id); if (!o) return;
+        const c = getCust(o.customerId), bal = Math.max(0, o.totalPrice - o.paidAmount);
+        openSheet('Record Payment', `
+          <div class="money-bar"><div><strong>${esc(c.name)}</strong> (${esc(o.orderNo)})</div><span class="balance-amt">Due: ${rs(bal)}</span></div>
+          <form id="payForm">
+            <div class="form-group"><label>Amount (Rs)</label><input id="pAmt" type="number" min="1" max="${bal}" value="${bal}" required /></div>
+            <button class="btn btn-gold" style="width:100%;" type="submit">Save Payment</button>
+          </form>
+        `);
+        document.getElementById('payForm').onsubmit = e => {
+          e.preventDefault();
+          const amt = Math.min(bal, Math.max(1, Number(document.getElementById('pAmt').value) || 0));
+          o.paidAmount += amt;
+          state.data.payments.push({ id: 'p_' + Date.now(), date: dateStr(0), amount: amt, label: 'Payment: ' + o.orderNo });
+          save(); closeSheet(); render(); toast('Saved ' + rs(amt));
+        };
+      }
+
+      function customerSheet(id = '') {
+        const ex = id ? state.data.customers.find(c => c.id === id) : null;
+        const m = ex ? (ex.measurements || {}) : {};
+        openSheet(ex ? 'Edit Customer' : 'Add Customer', `
+          <form id="custForm">
+            <div class="form-group"><label>Customer Name</label><input id="cName" value="${esc(ex ? ex.name : '')}" required /></div>
+            <div class="form-group"><label>WhatsApp Number</label><input id="cPhone" type="tel" value="${esc(ex ? ex.whatsapp : '')}" placeholder="03001234567" required /></div>
+            <label>Measurements (Inches)</label>
+            <div class="form-row-3">
+              <div class="form-group"><label>Chest</label><input id="m1" value="${esc(m.chest || '')}" /></div>
+              <div class="form-group"><label>Waist</label><input id="m2" value="${esc(m.waist || '')}" /></div>
+              <div class="form-group"><label>Hip</label><input id="m3" value="${esc(m.hip || '')}" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Shirt Length</label><input id="m4" value="${esc(m.shirtLength || '')}" /></div>
+              <div class="form-group"><label>Sleeve</label><input id="m5" value="${esc(m.sleeve || '')}" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Shoulder</label><input id="m6" value="${esc(m.shoulder || '')}" /></div>
+              <div class="form-group"><label>Shalwar Length</label><input id="m7" value="${esc(m.shalwarLength || '')}" /></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">${ex ? 'Update' : 'Save'} Customer</button>
+          </form>
+        `);
+        document.getElementById('custForm').onsubmit = e => {
+          e.preventDefault();
+          const obj = {
+            id: ex ? ex.id : 'c_' + Date.now(), name: document.getElementById('cName').value.trim(),
+            whatsapp: document.getElementById('cPhone').value.trim(),
+            measurements: { chest: m1.value.trim(), waist: m2.value.trim(), hip: m3.value.trim(), shirtLength: m4.value.trim(), sleeve: m5.value.trim(), shoulder: m6.value.trim(), shalwarLength: m7.value.trim() }
+          };
+          if (ex) { const i = state.data.customers.findIndex(c => c.id === ex.id); state.data.customers[i] = obj; }
+          else state.data.customers.unshift(obj);
+          save(); closeSheet(); render(); toast(ex ? 'Customer updated' : 'Customer added');
+        };
+      }
+
+      function stockSheet() {
+        openSheet('Add Stock Item', `
+          <form id="stockForm">
+            <div class="form-group"><label>Item Name</label><input id="sName" required placeholder="e.g. Organza Kurti (M)" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Category</label><select id="sCat"><option value="Ready-Made">Ready-Made</option><option value="Fabric">Fabric</option></select></div>
+              <div class="form-group"><label>Unit</label><select id="sUnit"><option value="pcs">pcs</option><option value="suits">suits</option><option value="meters">meters</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Price (Rs)</label><input id="sPrice" type="number" min="0" step="50" required /></div>
+              <div class="form-group"><label>Quantity</label><input id="sQty" type="number" min="0" value="5" required /></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" type="submit">Add to Stock</button>
+          </form>
+        `);
+        document.getElementById('stockForm').onsubmit = e => {
+          e.preventDefault();
+          state.data.stock.unshift({
+            id: 's_' + Date.now(), name: sName.value.trim(), category: sCat.value, unit: sUnit.value,
+            price: Math.max(0, Number(sPrice.value) || 0), qty: Math.max(0, Number(sQty.value) || 0)
+          });
+          save(); closeSheet(); render(); toast('Stock added');
+        };
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      document.getElementById('mainContent').addEventListener('click', e => {
+        const nav = e.target.closest('[data-nav]');
+        if (nav && !e.target.closest('[data-action]')) {
+          state.tab = nav.dataset.nav; if (nav.dataset.filter) state.orderFilter = nav.dataset.filter;
+          render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+        }
+        const f = e.target.closest('[data-order-filter]');
+        if (f) { state.orderFilter = f.dataset.orderFilter; render(); return; }
+        const act = e.target.closest('[data-action]');
+        if (!act) return;
+        const a = act.dataset.action, id = act.dataset.id;
+        if (a === 'new-order') orderSheet();
+        else if (a === 'order-for-customer') orderSheet(id);
+        else if (a === 'pay') paySheet(id);
+        else if (a === 'new-customer') customerSheet();
+        else if (a === 'edit-customer') customerSheet(id);
+        else if (a === 'new-stock') stockSheet();
+        else if (a === 'set-status') { const o = state.data.orders.find(x => x.id === id); if (o) { o.status = act.dataset.status; save(); render(); toast('Status: ' + o.status); } }
+        else if (a === 'sell-one') {
+          const s = state.data.stock.find(x => x.id === id);
+          if (s && s.qty > 0) { s.qty -= 1; state.data.payments.push({ id: 'p_' + Date.now(), date: dateStr(0), amount: Number(s.price) || 0, label: 'Sale: ' + s.name }); save(); render(); toast('Sold 1 (' + rs(s.price) + ')'); }
+        }
+        else if (a === 'restock-one') { const s = state.data.stock.find(x => x.id === id); if (s) { s.qty += 1; save(); render(); toast('+1 added'); } }
+        else if (a === 'reset-demo' && confirm('Reset all data back to demo data?')) { state.data = demoData(); save(); render(); toast('Demo data restored'); }
+      });
+
+      document.getElementById('mainContent').addEventListener('input', e => {
+        const id = e.target.id, pos = e.target.selectionStart;
+        if (id === 'orderSearchInput') state.orderSearch = e.target.value;
+        else if (id === 'customerSearchInput') state.customerSearch = e.target.value;
+        else if (id === 'stockSearchInput') state.stockSearch = e.target.value;
+        else return;
+        render();
+        const el = document.getElementById(id); if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+
+      state.data = load();
+      render();
+    })();
+  </script>
+</body>
+</html>
